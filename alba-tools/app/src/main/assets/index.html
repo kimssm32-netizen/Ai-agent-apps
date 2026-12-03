@@ -85,11 +85,12 @@
   .stepper button:active{background:var(--green-soft); border-color:var(--green);}
   .stepper .val{min-width:56px; text-align:center; font-size:17px; font-weight:700;}
 
-  .days{display:flex; gap:6px; flex-wrap:wrap;}
+  .days-row{flex-wrap:wrap;}
+  .days{display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:4px; flex:1 1 240px; max-width:280px;}
   .days button{
-    width:38px; height:40px; border-radius:12px; border:1px solid var(--line);
-    background:var(--card); color:var(--muted); font-family:inherit; font-size:14px;
-    font-weight:600; cursor:pointer;
+    width:100%; min-width:0; height:40px; border-radius:12px; border:1px solid var(--line);
+    background:var(--card); color:var(--muted); font-family:inherit; font-size:13px;
+    font-weight:600; cursor:pointer; padding:0; white-space:nowrap;
   }
   .days button.on{background:var(--green); border-color:var(--green); color:#fff;}
 
@@ -199,7 +200,7 @@
               <button type="button" data-step="hours" data-dir="1" aria-label="늘리기">+</button>
             </div>
           </div>
-          <div class="row">
+          <div class="row days-row">
             <div>
               <div class="label">주 근무일수</div>
               <div class="hint" id="weeklyHint">주 40시간</div>
@@ -385,7 +386,6 @@
 (function(){
   var MIN_WAGE = 10320;
   var WPM = 365 / 7 / 12;
-  var DAY_NAMES = ['월','화','수','목','금','토','일'];
 
   var LS = {
     hourly:'hourly', hours:'hoursPerDay', days:'days', type:'type',
@@ -472,7 +472,7 @@
     for(var i=1;i<=7;i++){
       var b = document.createElement('button');
       b.type = 'button';
-      b.textContent = DAY_NAMES[i-1];
+      b.textContent = i + '일';
       if(i === S.days) b.className = 'on';
       b.setAttribute('aria-label', '주 ' + i + '일');
       (function(n){
